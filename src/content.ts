@@ -92,6 +92,7 @@ function tryFormatIfJsonPage(): void {
     const candidate = getJsonPageCandidate()
 
     if (!candidate) {
+        removePreHideStyle()
         return
     }
 

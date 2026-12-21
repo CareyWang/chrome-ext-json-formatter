@@ -4,6 +4,8 @@ import { formatJson, looksLikeJson, trimJsonInput } from '../json/parse'
 export const ROOT_ID = '__json_formatter_root__'
 export const PRE_HIDE_STYLE_ID = '__json_formatter_pre_hide_style__'
 
+const NON_CONTENT_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEMPLATE'])
+
 export function isJsonContentType(contentType: string | null | undefined): boolean {
     if (!contentType) {
         return false
@@ -76,6 +78,10 @@ export function getSimpleTextCandidate(bodyChildren: ChildNode[]): string | null
 
     if (element.tagName === 'TEXTAREA') {
         return (element as HTMLTextAreaElement).value
+    }
+
+    if (NON_CONTENT_TAGS.has(element.tagName)) {
+        return null
     }
 
     if (element.children.length === 0) {
