@@ -1,7 +1,7 @@
 {
     "name": "json-formatter-chrome-extension",
     "displayName": "JSON Formatter",
-    "version": "1.0.1",
+    "version": "1.0.3",
     "description": "Make JSON more readable.",
     "author": "Carey Wang",
     "license": "MIT",
@@ -25,7 +25,7 @@
     "manifest": {
         "manifest_version": 3,
         "name": "JSON Formatter",
-        "version": "1.0.1",
+        "version": "1.0.3",
         "description": "Make JSON more readable.",
         "action": {
             "default_title": "JSON Formatter"
